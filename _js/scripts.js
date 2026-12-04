@@ -19,6 +19,10 @@ $( document ).keyup( function( e ) {
 $( window ).resize( function() {
     $( ".header" ).removeClass( "hide-nav" ); // Ensure nav will be shown on resize
     $( ".header__toggle" ).removeClass( "--open" );
+    $( ".header__toggle" ).attr( {
+        "aria-expanded": "false",
+        "aria-label": "Menü öffnen"
+    } );
     $( ".header__links" ).removeClass( "js--open" );
     $( ".header__links" ).removeAttr( "style" ); // If mobile nav was collapsed, make sure it's show on DESK
     $( ".header__overlay" ).remove(); // Remove mobile navigation overlay in case it was opened
@@ -48,6 +52,10 @@ function toggleMobileNav() {
 }
 
 function openMobileNav() {
+    $( ".header__toggle" ).attr( {
+        "aria-expanded": "true",
+        "aria-label": "Menü schließen"
+    } );
     $( ".header__links" ).velocity( "slideDown", {
         duration: 300,
         easing: "ease-out",
@@ -67,6 +75,10 @@ function openMobileNav() {
 }
 
 function hideMobileNav() {
+    $( ".header__toggle" ).attr( {
+        "aria-expanded": "false",
+        "aria-label": "Menü öffnen"
+    } );
     $( ".header__overlay" ).remove();
     $( ".header__links" ).velocity( "slideUp", {
         duration: 300,

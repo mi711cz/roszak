@@ -43,6 +43,21 @@ if (!formHtml.includes("https://formspree.io/{{site.email}}")) {
   console.log("PASS Kontakt: Formspree submission endpoint preserved");
 }
 
+const homeHtml = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
+for (const [description, expected] of [
+  ["German document language", 'lang="de"'],
+  ["homepage tagline", "Ihr freundlicher und professioneller Partner rund um Fliesen und Trockenbau"],
+  ["contact call-to-action", 'href="/contact/"'],
+  ["accessible mobile menu button", 'aria-controls="primary-navigation"']
+]) {
+  if (!homeHtml.includes(expected)) {
+    console.error(`FAIL Homepage: missing ${description}`);
+    failed = true;
+  } else {
+    console.log(`PASS Homepage: ${description}`);
+  }
+}
+
 for (const asset of ["assets/css/main.css", "assets/js/bundle.js"]) {
   if (!fs.existsSync(path.join(siteRoot, asset))) {
     console.error(`FAIL Asset: missing ${asset}`);

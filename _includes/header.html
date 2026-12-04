@@ -6,7 +6,7 @@
           {% include logo.svg %}
         </div>
       </a>
-      <nav class="header__links">
+      <nav id="primary-navigation" class="header__links" aria-label="Hauptnavigation">
         <div class="container header__links-wrapper">
           {% for item in site.navigation %}
             <a class="header__link" href="{{ item.link | relative_url }}" itemprop="url">
@@ -15,11 +15,11 @@
           {% endfor %}
         </div>
       </nav>
-      <div class="header__toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <button class="header__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </header>
