@@ -1,0 +1,9 @@
+unit: about
+bindings:
+  - type: route-declaration
+    name: "/about/"
+    source_loc: "about.md:3"
+    target: "about.md"
+    must_appear_in_target: true
+    notes: "Permalink and page title."
+runtime_config: []

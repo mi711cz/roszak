@@ -1,0 +1,72 @@
+modules:
+  - name: site-config
+    kind: config
+    source_loc: "_config.yml:2"
+    used_by_units: [home, about, contact, categories, impressum, services, references, not-found]
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: string
+      - name: url
+        type: string
+      - name: baseurl
+        type: string
+      - name: navigation
+        type: array
+      - name: hero_img
+        type: string
+      - name: email
+        type: string
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Central Jekyll configuration used by every rendered page."
+
+  - name: shared-layout
+    kind: base-class
+    source_loc: "_layouts/page.html:1"
+    used_by_units: [home, about, contact, categories, impressum, services, references, not-found]
+    fields:
+      - name: head
+        type: Liquid.include
+      - name: header
+        type: Liquid.include
+      - name: footer
+        type: Liquid.include
+      - name: bundle_js
+        type: asset_url
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Common head, navigation and footer composition shared across layouts."
+
+  - name: post-card
+    kind: utility
+    source_loc: "_includes/card.html:1"
+    used_by_units: [home]
+    fields:
+      - name: post_url
+        type: string
+      - name: post_title
+        type: string
+      - name: featured_img
+        type: string
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Renders home-page post cards from Jekyll post front matter."
+
+  - name: post-navigation
+    kind: utility
+    source_loc: "_layouts/post.html:67"
+    used_by_units: [services, references]
+    fields:
+      - name: previous_url
+        type: string
+      - name: next_url
+        type: string
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Uses Jekyll previous/next post navigation on service and reference pages."

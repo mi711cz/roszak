@@ -1,0 +1,25 @@
+unit: home
+side_effects:
+  - source_loc: "_layouts/default.html:23"
+    effect: "renders every post card from Jekyll's post collection"
+    must_preserve: true
+  - source_loc: "_includes/footer.html:23"
+    effect: "loads the browser bundle and optionally registers the service worker"
+    must_preserve: true
+branches:
+  - source_loc: "_includes/card.html:3"
+    condition: "post has categories"
+    behavior: "display category labels linking to category anchors"
+    must_preserve: true
+  - source_loc: "_includes/card.html:12"
+    condition: "post has featured-img"
+    behavior: "display lazy-loaded featured image"
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "_layouts/default.html:23"
+    scope: "static build-time post collection iteration; no transaction"
+    isolation: "none"
+    must_preserve: true

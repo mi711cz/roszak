@@ -1,0 +1,15 @@
+unit: home
+bindings:
+  - type: route-declaration
+    name: "Jekyll index page"
+    source_loc: "index.md:1"
+    target: "index.md"
+    must_appear_in_target: true
+    notes: "The default layout enumerates site.posts."
+runtime_config:
+  - key: "hero_img"
+    source_loc: "_config.yml:26"
+    source: properties-file
+    default_value: "posts/sleek_lg.jpg"
+    must_appear_in_target: true
+    notes: "Controls the home-page hero image."

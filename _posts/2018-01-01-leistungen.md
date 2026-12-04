@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Unsere Leistungen
+permalink: /leistungen/
 featured-img: bad2
 mathjax: true
 ---

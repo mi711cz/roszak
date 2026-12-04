@@ -1,0 +1,15 @@
+unit: contact
+bindings:
+  - type: route-declaration
+    name: "/contact/"
+    source_loc: "contact.md:3"
+    target: "contact.md"
+    must_appear_in_target: true
+    notes: "Permalink and page title."
+runtime_config:
+  - key: "email"
+    source_loc: "_config.yml:28"
+    source: properties-file
+    default_value: "bogdan.roszak13@gmail.com"
+    must_appear_in_target: true
+    notes: "Used by mailto and Formspree form endpoint."

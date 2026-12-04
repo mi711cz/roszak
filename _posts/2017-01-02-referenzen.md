@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Referenzen
+permalink: /referenzen/
 featured-img: trockenb2
 mathjax: true
 ---

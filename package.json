@@ -1,0 +1,22 @@
+{
+  "name": "roszak-fliesen-trockenbau",
+  "private": true,
+  "scripts": {
+    "styles": "sass _sass/jekyll-sleek.scss assets/css/main.css --style=compressed --source-map",
+    "scripts": "esbuild _js/scripts.js --bundle --minify --sourcemap --target=es2018 --outfile=assets/js/bundle.js",
+    "assets": "npm run styles && npm run scripts",
+    "build": "npm run assets && bundle exec jekyll build",
+    "serve": "npm run assets && bundle exec jekyll serve --livereload",
+    "test": "npm run build && node script/verify-site.js"
+  },
+  "dependencies": {
+    "jquery": "3.7.1",
+    "lazysizes": "5.3.2",
+    "velocity-animate": "2.0.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "sass": "1.93.2",
+    "sass-migrator": "^2.7.0"
+  }
+}

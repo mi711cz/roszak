@@ -1,0 +1,34 @@
+contracts:
+  - name: contact-form-submission
+    unit: contact
+    type: sdk
+    stability: frozen
+    source_loc: "_includes/form.html:1"
+    contract:
+      method: "POST"
+      path: "https://formspree.io/bogdan.roszak13@gmail.com"
+      request: "form fields name, _replyto, message, _subject, _format, _gotcha"
+      response: "Formspree-hosted redirect/response behavior"
+      error: "Formspree validation and submission errors"
+      auth: "recipient address in endpoint; honeypot _gotcha"
+    target_contract:
+      method: "POST https://formspree.io/bogdan.roszak13@gmail.com"
+      notes: "Preserve field names name, _replyto, message, _subject, _format and _gotcha."
+    semantic_divergence: []
+
+  - name: static-site-routes
+    unit: global
+    type: rest
+    stability: frozen
+    source_loc: "_config.yml:59"
+    contract:
+      method: "GET"
+      path: "/, /about/, /contact/, /categories/, /impressum/, /leistungen/, /referenzen/, /404.html"
+      request: "none"
+      response: "prebuilt HTML document"
+      error: "404 page"
+      auth: "none"
+    target_contract:
+      method: "GET"
+      notes: "Preserve all declared static paths when rendered by a target system."
+    semantic_divergence: []

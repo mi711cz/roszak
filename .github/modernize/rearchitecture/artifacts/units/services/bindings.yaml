@@ -1,0 +1,15 @@
+unit: services
+bindings:
+  - type: convention
+    name: "Jekyll post permalink"
+    source_loc: "_posts/2018-01-01-leistungen.md:1"
+    target: "posts/2018-01-01-leistungen.md"
+    must_appear_in_target: true
+    notes: "Post uses post layout and global title-slug permalink."
+  - type: route-declaration
+    name: "/leistungen/"
+    source_loc: "_posts/2018-01-01-leistungen.md:3"
+    target: "2018-01-01-leistungen.md"
+    must_appear_in_target: true
+    notes: "Route is derived from the post title and permalink setting."
+runtime_config: []

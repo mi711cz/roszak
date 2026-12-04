@@ -1,0 +1,15 @@
+unit: references
+side_effects: []
+branches:
+  - source_loc: "_posts/2017-01-02-referenzen.md:8"
+    condition: "reference image URLs are available"
+    behavior: "renders all reference images"
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "_posts/2017-01-02-referenzen.md:1"
+    scope: "static build of post content"
+    isolation: "none"
+    must_preserve: true

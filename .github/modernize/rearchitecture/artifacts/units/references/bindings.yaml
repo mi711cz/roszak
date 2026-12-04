@@ -1,0 +1,15 @@
+unit: references
+bindings:
+  - type: convention
+    name: "Jekyll post permalink"
+    source_loc: "_posts/2017-01-02-referenzen.md:1"
+    target: "posts/2017-01-02-referenzen.md"
+    must_appear_in_target: true
+    notes: "Post uses post layout and global title-slug permalink."
+  - type: route-declaration
+    name: "/referenzen/"
+    source_loc: "_posts/2017-01-02-referenzen.md:3"
+    target: "2017-01-02-referenzen.md"
+    must_appear_in_target: true
+    notes: "Route is derived from the post title and permalink setting."
+runtime_config: []

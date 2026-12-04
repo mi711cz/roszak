@@ -1,0 +1,9 @@
+unit: not-found
+bindings:
+  - type: route-declaration
+    name: "404.html"
+    source_loc: "404.md:3"
+    target: "404.md"
+    must_appear_in_target: true
+    notes: "Per-page permalink for static hosting fallback."
+runtime_config: []

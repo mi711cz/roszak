@@ -1,0 +1,59 @@
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+const siteRoot = path.resolve(__dirname, "..", "_site");
+const routes = [
+  ["Home", "index.html"],
+  ["Über Uns", "about/index.html"],
+  ["Kontakt", "contact/index.html"],
+  ["Kategorien", "categories/index.html"],
+  ["Impressum", "impressum/index.html"],
+  ["Leistungen", "leistungen/index.html"],
+  ["Referenzen", "referenzen/index.html"],
+  ["404", "404.html"]
+];
+
+let failed = false;
+
+for (const [name, relativePath] of routes) {
+  const filePath = path.join(siteRoot, relativePath);
+  if (!fs.existsSync(filePath)) {
+    console.error(`FAIL ${name}: missing ${relativePath}`);
+    failed = true;
+    continue;
+  }
+
+  const html = fs.readFileSync(filePath, "utf8");
+  if (!html.includes("<title>") && !html.includes("Roszak") && !html.includes("Page not found")) {
+    console.error(`FAIL ${name}: rendered HTML is missing expected site content`);
+    failed = true;
+    continue;
+  }
+
+  console.log(`PASS ${name}: /${relativePath}`);
+}
+
+const formHtml = fs.readFileSync(path.resolve(__dirname, "..", "_includes", "form.html"), "utf8");
+if (!formHtml.includes("https://formspree.io/{{site.email}}")) {
+  console.error("FAIL Kontakt: Formspree submission endpoint changed or is missing");
+  failed = true;
+} else {
+  console.log("PASS Kontakt: Formspree submission endpoint preserved");
+}
+
+for (const asset of ["assets/css/main.css", "assets/js/bundle.js"]) {
+  if (!fs.existsSync(path.join(siteRoot, asset))) {
+    console.error(`FAIL Asset: missing ${asset}`);
+    failed = true;
+  } else {
+    console.log(`PASS Asset: ${asset}`);
+  }
+}
+
+if (failed) {
+  process.exit(1);
+}
+
+console.log("All static-site smoke checks passed.");

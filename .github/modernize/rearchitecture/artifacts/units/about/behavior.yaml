@@ -1,0 +1,11 @@
+unit: about
+side_effects: []
+branches: []
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "about.md:1"
+    scope: "static build only"
+    isolation: "none"
+    must_preserve: true

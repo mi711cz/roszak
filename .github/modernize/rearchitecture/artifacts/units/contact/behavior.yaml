@@ -1,0 +1,31 @@
+unit: contact
+side_effects:
+  - source_loc: "_includes/form.html:1"
+    effect: "submits name, reply-to email and message to Formspree"
+    must_preserve: true
+branches:
+  - source_loc: "_js/scripts.js:138"
+    condition: "required field is empty"
+    behavior: "adds field error and prevents form submission"
+    must_preserve: true
+  - source_loc: "_js/scripts.js:143"
+    condition: "email input fails validation"
+    behavior: "adds invalid-email error and prevents form submission"
+    must_preserve: true
+  - source_loc: "_js/scripts.js:151"
+    condition: "all fields are valid"
+    behavior: "submits the contact form"
+    must_preserve: true
+error_paths:
+  - source_loc: "_js/scripts.js:144"
+    trigger: "invalid email"
+    outcome: "inline invalid-email message"
+    contract: "no HTTP status; client-side DOM message"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "_includes/form.html:1"
+    scope: "browser-local validation followed by external form POST"
+    isolation: "none"
+    must_preserve: true

@@ -1,0 +1,9 @@
+unit: categories
+bindings:
+  - type: route-declaration
+    name: "/categories/"
+    source_loc: "categories.md:3"
+    target: "categories.md"
+    must_appear_in_target: true
+    notes: "Permalink and category archive title."
+runtime_config: []

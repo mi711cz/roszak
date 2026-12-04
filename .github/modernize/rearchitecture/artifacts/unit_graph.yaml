@@ -1,0 +1,163 @@
+units:
+  - name: home
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: index.md
+        line: 1
+      - path: _layouts/default.html
+        line: 1
+    exported_signature:
+      - method: "HTML GET /"
+        source_loc: "index.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [title, description, url, baseurl, navigation, hero_img]
+      - module: shared-layout
+        used_fields: [head, header, footer, bundle_js]
+      - module: post-card
+        used_fields: [post_url, post_title, featured_img]
+
+  - name: about
+    trigger: page
+    trigger_detail: "GET /about/"
+    source_anchors:
+      - path: about.md
+        line: 1
+    exported_signature:
+      - method: "HTML GET /about/"
+        source_loc: "about.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+
+  - name: contact
+    trigger: page
+    trigger_detail: "GET /contact/"
+    source_anchors:
+      - path: contact.md
+        line: 1
+      - path: _includes/form.html
+        line: 1
+    exported_signature:
+      - method: "HTML GET /contact/"
+        source_loc: "contact.md:1"
+        stability: frozen
+      - method: "POST https://formspree.io/bogdan.roszak13@gmail.com"
+        source_loc: "_includes/form.html:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [email, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+
+  - name: categories
+    trigger: page
+    trigger_detail: "GET /categories/"
+    source_anchors:
+      - path: categories.md
+        line: 1
+    exported_signature:
+      - method: "HTML GET /categories/"
+        source_loc: "categories.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: services
+        via: "Jekyll site.categories post collection"
+      - unit: references
+        via: "Jekyll site.categories post collection"
+    shared_refs:
+      - module: site-config
+        used_fields: [baseurl, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+
+  - name: impressum
+    trigger: page
+    trigger_detail: "GET /impressum/"
+    source_anchors:
+      - path: impressum.md
+        line: 1
+    exported_signature:
+      - method: "HTML GET /impressum/"
+        source_loc: "impressum.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [email, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+
+  - name: services
+    trigger: page
+    trigger_detail: "GET /leistungen/"
+    source_anchors:
+      - path: _posts/2018-01-01-leistungen.md
+        line: 1
+    exported_signature:
+      - method: "HTML GET /leistungen/"
+        source_loc: "_posts/2018-01-01-leistungen.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [baseurl, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+      - module: post-navigation
+        used_fields: [previous_url, next_url]
+
+  - name: references
+    trigger: page
+    trigger_detail: "GET /referenzen/"
+    source_anchors:
+      - path: _posts/2017-01-02-referenzen.md
+        line: 1
+    exported_signature:
+      - method: "HTML GET /referenzen/"
+        source_loc: "_posts/2017-01-02-referenzen.md:1"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: site-config
+        used_fields: [baseurl, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]
+      - module: post-navigation
+        used_fields: [previous_url, next_url]
+
+  - name: not-found
+    trigger: page
+    trigger_detail: "404.html"
+    source_anchors:
+      - path: 404.md
+        line: 1
+    exported_signature:
+      - method: "HTML 404 /404.html"
+        source_loc: "404.md:1"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: home
+        via: "link back to site root"
+    shared_refs:
+      - module: site-config
+        used_fields: [baseurl, navigation, title]
+      - module: shared-layout
+        used_fields: [head, header, footer]

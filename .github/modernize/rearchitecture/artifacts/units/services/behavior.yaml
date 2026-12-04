@@ -1,0 +1,11 @@
+unit: services
+side_effects: []
+branches: []
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "_posts/2018-01-01-leistungen.md:1"
+    scope: "static build of post content"
+    isolation: "none"
+    must_preserve: true

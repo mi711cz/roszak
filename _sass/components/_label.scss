@@ -1,3 +1,5 @@
+@use "../abstracts/variables";
+
 .label {
   padding: 0px 10px;
   margin-bottom: 1rem;
@@ -13,8 +15,8 @@
 
   &:focus,
   &:hover {
-    color: $bg-color;
-    background-color: $primary;
-    border: 2px solid $primary;
+    color: variables.$bg-color;
+    background-color: variables.$primary;
+    border: 2px solid variables.$primary;
   }
 }

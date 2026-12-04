@@ -1,0 +1,9 @@
+unit: impressum
+bindings:
+  - type: route-declaration
+    name: "/impressum/"
+    source_loc: "impressum.md:3"
+    target: "impressum.md"
+    must_appear_in_target: true
+    notes: "Permalink and page title."
+runtime_config: []

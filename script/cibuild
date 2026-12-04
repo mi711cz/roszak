@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -e # halt script on error
+set -e
 
-bundle exec jekyll build
+npm ci
+npm run build
 gem build jekyll-sleek.gemspec
