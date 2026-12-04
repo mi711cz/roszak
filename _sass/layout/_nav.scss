@@ -79,6 +79,11 @@
   color: variables.$text-color;
   padding: .938rem 0;
   border-top: 1px solid variables.$border;
+
+  &[aria-current="page"] {
+    color: variables.$link-color;
+    font-weight: 600;
+  }
 }
 
 
@@ -195,8 +200,9 @@
     }
 
     &:hover::after,
-    :active::after,
-    :focus::after {
+    &[aria-current="page"]::after,
+    &:active::after,
+    &:focus-visible::after {
       transform: scaleX(1);
       color: color.adjust(variables.$link-color, $lightness: -20%);
       transition: transform .2s ease-in-out;

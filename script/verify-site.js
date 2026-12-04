@@ -58,6 +58,23 @@ for (const [description, expected] of [
   }
 }
 
+for (const [page, expectedLabel] of [
+  ["index.html", "Home"],
+  ["about/index.html", "Über Uns"],
+  ["contact/index.html", "Kontakt"],
+  ["impressum/index.html", "Impressum"]
+]) {
+  const html = fs.readFileSync(path.join(siteRoot, page), "utf8");
+  const activeLink = html.match(/<a\b[^>]*class="header__link[^"]*"[^>]*aria-current="page"[^>]*>(.*?)<\/a>/s);
+  const activeLabel = activeLink && activeLink[1].replace(/<[^>]+>/g, "").trim();
+  if (activeLabel !== expectedLabel) {
+    console.error(`FAIL Navigation: ${page} should mark "${expectedLabel}" as current`);
+    failed = true;
+  } else {
+    console.log(`PASS Navigation: ${page} marks "${expectedLabel}" as current`);
+  }
+}
+
 const referencesHtml = fs.readFileSync(path.join(siteRoot, "referenzen/index.html"), "utf8");
 for (const image of [
   "sleek_sm.jpg",
