@@ -58,6 +58,24 @@ for (const [description, expected] of [
   }
 }
 
+const referencesHtml = fs.readFileSync(path.join(siteRoot, "referenzen/index.html"), "utf8");
+for (const image of [
+  "sleek_sm.jpg",
+  "bad2_sm.jpg",
+  "trockenb_sm.jpg",
+  "trockenb2_sm.jpg",
+  "bad3_1_sm.jpg",
+  "bad3_2_sm.jpg"
+]) {
+  const imagePath = `/assets/img/posts/${image}`;
+  if (!referencesHtml.includes(imagePath) || !fs.existsSync(path.join(siteRoot, imagePath))) {
+    console.error(`FAIL Referenzen: missing local image ${image}`);
+    failed = true;
+  } else {
+    console.log(`PASS Referenzen: local image ${image}`);
+  }
+}
+
 for (const asset of ["assets/css/main.css", "assets/js/bundle.js"]) {
   if (!fs.existsSync(path.join(siteRoot, asset))) {
     console.error(`FAIL Asset: missing ${asset}`);
